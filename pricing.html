@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 style="text-align:center;margin-top:10px">Pricing Plans</h1>
+<p class="muted" style="text-align:center">حصص <b>أوف لاين</b> حضورية — مدرّب خبير للأطفال</p>
+<div class="pricing">
+  <div class="plan">
+    <div class="ribbon">3 MONTHS</div>
+    <div class="price">EGP <b>2950</b></div>
+    <div class="meta">3 Months</div>
+    <ul class="features">
+      <li><i class="fa-regular fa-circle-check"></i> Offline Live Sessions</li>
+      <li><i class="fa-regular fa-circle-check"></i> Interactive & Gamified Content</li>
+      <li><i class="fa-regular fa-circle-check"></i> Expert Instructors</li>
+      <li><i class="fa-regular fa-circle-check"></i> English & Arabic Teaching</li>
+      <li><i class="fa-regular fa-circle-check"></i> 1 Level Completion</li>
+      <li><i class="fa-regular fa-circle-check"></i> 3 Months Freeze</li>
+    </ul>
+    <a href="{{ url_for('contact') }}" class="btn primary">Register</a>
+  </div>
+  <div class="plan best">
+    <div class="ribbon">6 MONTHS</div>
+    <div class="price">EGP <b>4950</b></div>
+    <div class="meta">6 Months</div>
+    <ul class="features">
+      <li><i class="fa-regular fa-circle-check"></i> Offline Live Sessions</li>
+      <li><i class="fa-regular fa-circle-check"></i> Interactive & Gamified Content</li>
+      <li><i class="fa-regular fa-circle-check"></i> Expert Instructors</li>
+      <li><i class="fa-regular fa-circle-check"></i> English & Arabic Teaching</li>
+      <li><i class="fa-regular fa-circle-check"></i> 2 Levels Completion</li>
+      <li><i class="fa-regular fa-circle-check"></i> 3 Months Freeze</li>
+    </ul>
+    <a href="{{ url_for('contact') }}" class="btn primary">Register</a>
+  </div>
+  <div class="plan long">
+    <div class="ribbon">12 MONTHS</div>
+    <div class="price">EGP <b>9000</b></div>
+    <div class="meta">12 Months</div>
+    <ul class="features">
+      <li><i class="fa-regular fa-circle-check"></i> Offline Live Sessions</li>
+      <li><i class="fa-regular fa-circle-check"></i> Interactive & Gamified Content</li>
+      <li><i class="fa-regular fa-circle-check"></i> Expert Instructors</li>
+      <li><i class="fa-regular fa-circle-check"></i> English & Arabic Teaching</li>
+      <li><i class="fa-regular fa-circle-check"></i> 4 Levels Completion</li>
+      <li><i class="fa-regular fa-circle-check"></i> 6 Months Freeze</li>
+    </ul>
+    <a href="{{ url_for('contact') }}" class="btn primary">Register</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="reveal">
+      <h1>علّم ابنك <span class="typewriter" id="tw"></span> من بدري</h1>
+      <p>نحن شركة ناشئة في <b>مصر</b> متخصصة في تعليم البرمجة للأطفال حضوريًا في فروع <b>مصر الجديدة</b> و<b>الشيراتون</b>، بأسلوب ممتع ومشروعات صغيرة من أول أسبوع.</p>
+      <ul style="margin:10px 0 16px;line-height:1.9;color:var(--muted)">
+        <li>مدرّب خبير للأطفال، ومحتوى عملي مناسب للعمر</li>
+        <li>أساسيات التفكير المنطقي والمفاهيم البرمجية بدون تعقيد</li>
+        <li>متابعة للأهل وتقارير تقدم واضحة</li>
+      </ul>
+      <div class="cta">
+        <a href="{{ url_for('contact') }}" class="btn primary">احجز مقعد الدفعة الأولى</a>
+        <a href="#first-month" class="btn ghost">هنعمل إيه في أول شهر؟</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><i class="fa-solid fa-location-dot"></i> مصر الجديدة</span>
+        <span class="chip"><i class="fa-solid fa-location-dot"></i> الشيراتون</span>
+        <span class="chip"><i class="fa-solid fa-user-tie"></i> مدرّب خبير للأطفال</span>
+      </div>
+    </div>
+    <div class="hero-badges reveal">
+      <div class="badge">آمن وممتع<span>بيئة تعليمية محفزة</span></div>
+      <div class="badge">من 6–18 سنة<span>مسارات حسب العمر</span></div>
+      <div class="badge">تجربة مجانية<span>قبل الاشتراك</span></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+<section class="cards">
+  {% for c in courses %}
+  <article class="card">
+    <div class="icon">{{ c.icon }}</div>
+    <h3>{{ c.title }}</h3>
+    <p>نقدّم محتوى عملي باستخدام أدوات احترافية تناسب عمر الطالب.</p>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="first-month" class="strip reveal">
+  <div class="container">
+    <h2>ماذا يتعلم طفلك في أول شهر؟</h2>
+    <p>أساسيات البرمجة عبر ألعاب وتمارين قصيرة، مشروع بسيط كل أسبوع، ومهارات حل المشكلات والتفكير المنطقي.</p>
+    <a class="btn primary" href="{{ url_for('pricing') }}">شوف خطط الأسعار</a>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="container">
+    <h2>لسه بنبدأ—انضم كأول دفعة</h2>
+    <p>حالياً بنجهّز معرض المشاريع. تقدر تكون من أوائل أولياء الأمور اللي يشوفوا نتائج أولادهم على الموقع.</p>
+    <a class="btn primary" href="{{ url_for('contact') }}">اسأل عن أقرب موعد</a>
+  </div>
+</section>
+{% endblock %}

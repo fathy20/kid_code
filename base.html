@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kid Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Poppins:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.png') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{{ url_for('index') }}">
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Kid Code" />
+        <span>Kid Code</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('projects') }}">المشاريع</a>
+        <a href="{{ url_for('about') }}">عن Kid Code</a>
+        <a href="{{ url_for('faq') }}">الأسئلة الشائعة</a>
+        <a href="{{ url_for('pricing') }}">الأسعار</a>
+        <a href="{{ url_for('contact') }}" class="btn primary">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  {% block hero %}{% endblock %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid-3">
+      <div>
+        <h4>فروعنا (أوفلاين)</h4>
+        <ul class="list">
+          {% for b in branches %}
+          <li><strong>{{ b.name }}</strong> — {{ b.address }} — {{ b.phone }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4>التخصصات</h4>
+        <ul class="list">
+          {% for c in courses %}
+          <li>{{ c.icon }} {{ c.title }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <p>البريد: kidcode.edu@gmail.com</p>
+        <p>الهاتف: 01505499433 </p>
+        <p class="muted">© 2018 - 2025 Kid Code. كل الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
